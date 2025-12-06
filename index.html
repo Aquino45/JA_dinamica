@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo Desactivación JA - V3</title>
+    <link rel="stylesheet" href="sytle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="scan-line"></div>
+    
+    <div id="explosion-overlay" class="explosion-layer"></div>
+
+    <div class="game-wrapper">
+        <div class="hud-panel">
+            <div class="hud-box">
+                <span class="label">TIEMPO RESTANTE</span>
+                <span id="globalTimer" class="value danger">03:00</span>
+            </div>
+            <div class="hud-box">
+                <span class="label">PROGRESO</span>
+                <span id="progressDisplay" class="value">0 / 15</span>
+            </div>
+            <div class="hud-box">
+                <span class="label">HACKS (PISTAS)</span>
+                <div id="hintsContainer" class="hints-visual">
+                    <span class="hint-led active"></span>
+                    <span class="hint-led active"></span>
+                    <span class="hint-led active"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-console" id="consoleArea">
+            
+            <div id="startScreen" class="screen-content">
+                <h1 class="glitch">PROTOCOLO DESACTIVACIÓN</h1>
+                <p>INTELIGENCIA ARTIFICIAL DE RESPUESTAS ACTIVADA.</p>
+                <p>CUIDADO: Los cables falsos ahora son engañosos.</p>
+                <button id="btnStart" class="cyber-btn">INICIAR SISTEMA</button>
+            </div>
+
+            <div id="gameScreen" class="screen-content" style="display:none;">
+                <div class="question-display">
+                    <p id="questionText">Cargando datos...</p>
+                    <div id="hintText" class="hint-reveal"></div>
+                </div>
+
+                <div class="wires-container" id="wiresContainer">
+                    </div>
+                
+                <div class="tools-container">
+                    <button id="btnHint" class="tool-btn">USAR HACK (PISTA)</button>
+                </div>
+            </div>
+
+            <div id="gameOverScreen" class="screen-content hidden-screen">
+                <h1 class="danger-text">CRITICAL FAILURE</h1>
+                <h2 id="failReason">DETONACIÓN CONFIRMADA</h2>
+                <div class="result-box">
+                    <p>Respuesta Correcta:</p>
+                    <span id="correctAnswerReveal" class="highlight-answer"></span>
+                </div>
+                <button onclick="location.reload()" class="cyber-btn red-glow">REINICIAR SISTEMA</button>
+            </div>
+
+            <div id="winScreen" class="screen-content hidden-screen">
+                <h1 class="success-text">BOMBA DESACTIVADA</h1>
+                <p>Excelente trabajo, agente.</p>
+                <p>Tiempo sobrante: <span id="timeLeftScore" class="highlight-score"></span></p>
+                <button onclick="location.reload()" class="cyber-btn">NUEVA MISIÓN</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
